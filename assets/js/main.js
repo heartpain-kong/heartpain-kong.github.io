@@ -34,6 +34,7 @@
   const PROJECTS = [
     {
       img: 'assets/img/poster-infantry.jpg',
+      imageFit: 'cover',
       titleKey: 'projects.item0.title',
       descKey: 'projects.item0.desc',
       tags: [TAG.ROBOMASTER, TAG.EMBEDDED, TAG.STM32, TAG.MOTION_CONTROL, TAG.RTOS],
@@ -43,7 +44,7 @@
       ],
     },
     {
-      img: 'assets/img/poster-sim2real.jpg',
+      img: 'assets/img/lgdog-cad.jpg',
       titleKey: 'projects.item1.title',
       descKey: 'projects.item1.desc',
       tags: [TAG.RL, TAG.SIM2REAL, TAG.PPO, TAG.TORCHSCRIPT, TAG.DEPLOYMENT],
@@ -53,46 +54,28 @@
       ],
     },
     {
-      img: 'assets/img/poster-stairs.jpg',
-      titleKey: 'projects.item3.title',
-      descKey: 'projects.item3.desc',
-      tags: [TAG.SIM2SIM, TAG.EVALUATION, TAG.LEGGED_ROBOT],
-      links: [
-        { href: `${GH}/HIMLoco_LGDog`, label: 'HIMLoco_LGDog', icon: 'fab fa-github' },
-        { href: 'projects.html#stairs', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
-      ],
-    },
-    {
       img: 'assets/img/poster-terrain.jpg',
+      imageFit: 'cover',
       titleKey: 'projects.item2.title',
       descKey: 'projects.item2.desc',
-      tags: [TAG.RL, TAG.MUJOCO, TAG.EVALUATION, TAG.CURRICULUM],
+      tags: [TAG.MJLAB, TAG.WARP, TAG.TEACHER_STUDENT, TAG.PERCEPTION],
       links: [
         { href: `${GH}/mjlab_MGDP`, label: 'mjlab_MGDP', icon: 'fab fa-github' },
         { href: 'projects.html#terrain', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },
     {
-      titleKey: 'projects.item4.title',
-      descKey: 'projects.item4.desc',
-      tags: [TAG.MJLAB, TAG.WARP, TAG.TEACHER_STUDENT, TAG.PERCEPTION],
-      links: [
-        { href: `${GH}/mjlab_MGDP`, label: 'mjlab_MGDP', icon: 'fab fa-github' },
-        { href: 'projects.html#mgdp', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
-      ],
-    },
-    {
-      titleKey: 'projects.item5.title',
-      descKey: 'projects.item5.desc',
-      tags: [TAG.ROBOCON, TAG.VMC, TAG.FEEDFORWARD, TAG.MOTION_CONTROL],
+      titleKey: 'projects.item3.title',
+      descKey: 'projects.item3.desc',
       links: [
         { href: `${GH}/LGRobotSystem`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
       ],
     },
     {
       img: 'assets/img/poster-arm.jpg',
-      titleKey: 'projects.item6.title',
-      descKey: 'projects.item6.desc',
+      imageFit: 'cover',
+      titleKey: 'projects.item4.title',
+      descKey: 'projects.item4.desc',
       tags: [TAG.DH, TAG.FEEDFORWARD, TAG.SINGULARITY, TAG.MECANUM],
       links: [
         { href: 'projects.html#arm', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
@@ -247,7 +230,7 @@
       } else if (project.img) {
         thumbnailHtml = `
         <div class="project-thumbnail-wrapper">
-          <img src="${project.img}" alt="${t('projects.imgAlt')}" class="project-thumbnail project-thumbnail--cover">
+          <img src="${project.img}" alt="${t('projects.imgAlt')}" class="project-thumbnail${project.imageFit === 'cover' ? ' project-thumbnail--cover' : ''}">
         </div>
       `;
       }

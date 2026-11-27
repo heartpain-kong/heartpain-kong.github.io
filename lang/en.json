@@ -25,25 +25,17 @@
     },
     "item1": {
       "title": "HIMLoco Blind Locomotion · Sim-to-Real Deployment",
-      "desc": "Ported HIMLoco (ICLR 2024, Hybrid Internal Model) onto our self-built 12-DoF quadruped LgDog1: PPO training in Isaac Gym → TorchScript export → MuJoCo sim2sim → real deployment over USB-CAN. Fully reproducible pipeline."
+      "desc": "Ported HIMLoco (ICLR 2024, Hybrid Internal Model) onto our self-built quadruped LgDog1: PPO training in Isaac Gym → TorchScript export → MuJoCo sim2sim → real deployment over USB-CAN, fully reproducible. MuJoCo stair evaluation: proprioception-only (45-dim obs × 6 frames), all lanes 10/10 steps (10cm@1.0m/s in 8.0s, 15cm@1.0m/s in 8.6s, 20cm@0.9m/s in 15.2s); 51 tuning iterations open-sourced."
     },
     "item2": {
-      "title": "Complex Terrain Evaluation: Poles / Beams / Crawl Bars",
-      "desc": "For RoboCon obstacle courses: a self-built MuJoCo offscreen-render + HUD pipeline that quantifies policy success rate and actual speed across terrain types, rendered at 1x speed."
+      "title": "MGDP Depth-Perception Locomotion Policy",
+      "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs, 32×24 depth → frozen CNN encoder with Teacher-Student distillation. The poles/beams/crawl-bar terrain evaluation and HUD rendering pipeline come from this project, all at 1x speed."
     },
     "item3": {
-      "title": "Blind Stair Climbing Evaluation: 10 / 15 / 20 cm",
-      "desc": "Proprioception-only (45-dim obs × 6 frames). All three lanes cleared 10/10 steps in MuJoCo sim2sim: 10cm@1.0m/s in 8.0s, 15cm@1.0m/s in 8.6s, 20cm@0.9m/s in 15.2s. 51 tuning iterations and reproduction commands are open-sourced."
-    },
-    "item4": {
-      "title": "MGDP Depth-Perception Locomotion Policy",
-      "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs. Depth policy uses 32×24 depth → frozen CNN encoder with Teacher-Student distillation; configs and one-click setup scripts documented. The poles/beams/crawl-bar terrain evaluation above comes from this project."
-    },
-    "item5": {
       "title": "ROBOCON Biped-Style Quadruped (Classical Control)",
       "desc": "Led kinematics and gait control across two generations of serial quadrupeds (8-DoF → 12-DoF): VMC + feedforward + IMU attitude feedback with cubic Bezier swing trajectories to damp touchdown impact. National 2nd Prize (24th) and 3rd Prize (25th) in the obstacle race."
     },
-    "item6": {
+    "item4": {
       "title": "6-DoF Manipulator + Mecanum Chassis",
       "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. National 3rd Prize."
     }
