@@ -101,37 +101,13 @@
     },
   ];
 
-  const DOCUMENTS = [
-    {
-      titleKey: 'documents.item0.title',
-      descKey: 'documents.item0.desc',
-      links: [
-        { href: 'blog/himloco-sim2real-notes.html', labelKey: 'projects.links.read', icon: 'fas fa-book-open' },
-      ],
-    },
-    {
-      titleKey: 'documents.item1.title',
-      descKey: 'documents.item1.desc',
-      links: [
-        { href: `${GH}/LocoWiki`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
-        { href: 'https://locowiki.github.io/', labelKey: 'projects.links.website', icon: 'fas fa-globe' },
-      ],
-    },
-    {
-      titleKey: 'documents.item2.title',
-      descKey: 'documents.item2.desc',
-      links: [
-        { href: 'blog/index.html', labelKey: 'projects.links.blog', icon: 'fas fa-pen-nib' },
-      ],
-    },
-  ];
-
   const TIMELINE_EVENTS = [
     'timeline.event0',
     'timeline.event1',
     'timeline.event2',
     'timeline.event3',
     'timeline.event4',
+    'timeline.event5',
   ];
 
   const TECH_STACK = [
@@ -177,7 +153,6 @@
     { icon: 'fas fa-envelope', key: 'contact.email', link: 'mailto:heartpain0816@163.com' },
     { icon: 'fab fa-github', key: 'contact.github', link: GH },
     { icon: 'fas fa-video', key: 'contact.videos', link: 'projects.html' },
-    { icon: 'fas fa-pen-nib', key: 'contact.blog', link: 'blog/index.html' },
   ];
 
   function qs(selector, root = document) {
@@ -295,29 +270,6 @@
     });
   }
 
-  function initDocuments() {
-    const grid = qs('.documents-grid');
-    if (!grid) return;
-    clear(grid);
-
-    DOCUMENTS.forEach((doc) => {
-      const actionsHtml = renderProjectActions(doc.links);
-
-      const card = document.createElement('div');
-      card.className = 'card project-card project-card--text-only';
-      card.innerHTML = `
-        <div class="project-info">
-          <h3>${t(doc.titleKey)}</h3>
-          <p>${t(doc.descKey)}</p>
-          <div class="project-meta-row">
-            ${actionsHtml}
-          </div>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
   function initTimeline() {
     const container = qs('.timeline-container');
     if (!container) return;
@@ -403,7 +355,6 @@
   function initRevealMotion() {
     const targets = [
       ...qsa('.projects-grid .card'),
-      ...qsa('.documents-grid .card'),
       ...qsa('.timeline-container .timeline-item'),
       ...qsa('.skills-wrapper .skill-category'),
     ];
@@ -446,7 +397,6 @@
 
   window.addEventListener('i18nLoaded', () => {
     initProjects();
-    initDocuments();
     initTimeline();
     initTechStack();
     initContactLinks();

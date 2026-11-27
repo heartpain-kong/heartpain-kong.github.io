@@ -1,7 +1,6 @@
 {
   "nav": {
     "projects": "Projects",
-    "documents": "Docs",
     "videos": "Videos",
     "timeline": "Timeline",
     "skills": "Stack"
@@ -17,9 +16,7 @@
     "links": {
       "code": "Code",
       "detail": "Details",
-      "read": "Read",
-      "website": "Website",
-      "blog": "Blog"
+      "website": "Website"
     },
     "item0": {
       "title": "RoboMaster Infantry · Swerve-Drive Chassis Control",
@@ -50,44 +47,34 @@
       "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. National 3rd Prize."
     }
   },
-  "documents": {
-    "title": "Writing & Knowledge Base",
-    "item0": {
-      "title": "From HIMLoco to LgDog1: Sim2Real Engineering Notes",
-      "desc": "The full pipeline: Isaac Gym PPO training → TorchScript export → MuJoCo sim2sim → real deployment. What a policy contract looks like, how 51 tuning iterations are logged, and two pitfalls: open-loop drift and sim2sim ≠ Isaac."
-    },
-    "item1": {
-      "title": "LocoWiki · Legged Locomotion Study Guide (co-built)",
-      "desc": "A knowledge base for quadruped locomotion: competition breakdowns, paper index, and a full path from basics to practice. Online reading site available."
-    },
-    "item2": {
-      "title": "Blog: pitfalls I actually hit",
-      "desc": "Notes on quadrupeds, RL, and embedded development. More posts on the way."
-    }
-  },
   "timeline": {
     "title": "Timeline",
     "event0": {
+      "date": "2026.11.15 – present",
+      "title": "RoboMaster Infantry Locomotion Development",
+      "desc": "Developing locomotion control for our RoboMaster infantry."
+    },
+    "event1": {
       "date": "2026.08 – present",
       "title": "ROBOCON Quadruped · RL Locomotion",
       "desc": "Algorithm lead: PPO locomotion with HIMLoco / mjlab, and a full Sim-to-Real chain — training → export → sim2sim → STM32 real robot."
     },
-    "event1": {
+    "event2": {
       "date": "2026.03 – 2026.06",
       "title": "Mecanum Chassis + 6-DoF Manipulator",
       "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
     },
-    "event2": {
+    "event3": {
       "date": "2026",
-      "title": "25th ROBOCON Obstacle Race · National 3rd Prize ×3",
+      "title": "25th ROBOCON Obstacle Race · National 3rd Prize",
       "desc": "Competed on the 12-DoF omnidirectional quadruped; provincial-level approval for a college innovation project the same year."
     },
-    "event3": {
+    "event4": {
       "date": "2025",
-      "title": "24th ROBOCON Obstacle Race · National 2nd Prize ×2",
+      "title": "24th ROBOCON Obstacle Race · National 2nd Prize",
       "desc": "Iterated the VMC + feedforward + IMU feedback control scheme across two quadruped generations (8-DoF → 12-DoF) with real-robot validation."
     },
-    "event4": {
+    "event5": {
       "date": "2024.09",
       "title": "Started at GUAT · Joined Team LiGuang",
       "desc": "EE undergraduate; started from classical motion control (kinematics, position loops) and moved toward reinforcement learning."
@@ -103,8 +90,7 @@
   "contact": {
     "email": "Email",
     "github": "GitHub",
-    "videos": "Videos",
-    "blog": "Blog"
+    "videos": "Videos"
   },
   "footer": {
     "copyright": "© 2026 heartpain · Quadruped RL / Sim2Real / Embedded"

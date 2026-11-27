@@ -1,7 +1,6 @@
 {
   "nav": {
     "projects": "项目",
-    "documents": "文章",
     "videos": "视频",
     "timeline": "经历",
     "skills": "技术栈"
@@ -17,9 +16,7 @@
     "links": {
       "code": "源码",
       "detail": "查看详情",
-      "read": "阅读全文",
-      "website": "在线阅读",
-      "blog": "博客列表"
+      "website": "在线阅读"
     },
     "item0": {
       "title": "RoboMaster 步兵 · 舵轮底盘控制系统",
@@ -50,44 +47,34 @@
       "desc": "面向「武林探秘」竞技赛：MATLAB D-H 参数完成 6-DoF 运动学解析推导与静力学前馈力矩计算，位置-速度闭环 PID 叠加力矩前馈提升末端抗扰，关节空间插值规避奇异点。获国家级三等奖。"
     }
   },
-  "documents": {
-    "title": "文章与知识库",
-    "item0": {
-      "title": "从 HIMLoco 到 LgDog1：一次四足 Sim2Real 的工程笔记",
-      "desc": "完整链路：Isaac Gym PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → 实机部署。策略契约长什么样、51 轮调参怎么记录，以及两个必须知道的坑：直行漂移、sim2sim ≠ Isaac。"
-    },
-    "item1": {
-      "title": "LocoWiki · 四足运控学习指南（共建）",
-      "desc": "四足运动控制学习知识库：赛题拆解、论文索引与基础到实践的全流程内容，在线阅读站点已上线。"
-    },
-    "item2": {
-      "title": "博客：真实踩过的坑",
-      "desc": "记录四足机器人、强化学习与嵌入式开发过程中的笔记与技术积累，更多文章持续更新中。"
-    }
-  },
   "timeline": {
     "title": "经历时间轴",
     "event0": {
+      "date": "2026.11.15 – 至今",
+      "title": "RoboMaster 步兵运控开发",
+      "desc": "负责 RoboMaster 步兵的运动控制开发。"
+    },
+    "event1": {
       "date": "2026.08 – 至今",
       "title": "ROBOCON 仿生足式机器人 · 强化学习运动控制",
       "desc": "算法负责人：基于 HIMLoco / mjlab 训练 PPO 运动控制策略，完成训练 → 导出 → sim2sim → STM32 实机的 Sim-to-Real 全链路落地。"
     },
-    "event1": {
+    "event2": {
       "date": "2026.03 – 2026.06",
       "title": "全向麦轮底盘 + 六自由度机械臂",
       "desc": "面向「武林探秘」竞技赛负责动力学建模、底层控制与整机联调，获第二十五届 ROBOCON 竞技赛国家级三等奖。"
     },
-    "event2": {
+    "event3": {
       "date": "2026",
-      "title": "第二十五届 ROBOCON 障碍赛 · 国家级三等奖 ×3",
+      "title": "第二十五届 ROBOCON 障碍赛 · 国家级三等奖",
       "desc": "以 12-DoF 全向四足平台参赛；同年省级大学生创新创业训练计划项目获省级立项。"
     },
-    "event3": {
+    "event4": {
       "date": "2025",
-      "title": "第二十四届 ROBOCON 障碍赛 · 国家级二等奖 ×2",
+      "title": "第二十四届 ROBOCON 障碍赛 · 国家级二等奖",
       "desc": "主导 8-DoF → 12-DoF 两代串联四足的 VMC + 力前馈 + IMU 姿态反馈控制方案迭代与实机验证。"
     },
-    "event4": {
+    "event5": {
       "date": "2024.09",
       "title": "入学桂林航天工业学院 · 加入漓光战队",
       "desc": "电子信息工程本科在读，从传统运动控制（运动学解算、位置闭环）起步，逐步走向强化学习方向。"
@@ -103,8 +90,7 @@
   "contact": {
     "email": "邮箱",
     "github": "GitHub",
-    "videos": "项目视频",
-    "blog": "博客"
+    "videos": "项目视频"
   },
   "footer": {
     "copyright": "© 2026 heartpain · 四足运控 / Sim2Real / 嵌入式"
