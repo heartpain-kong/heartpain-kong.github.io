@@ -38,12 +38,12 @@
       </div>
     </div>
     <figure class="hero-video" style="margin:0;">
-      <video controls preload="metadata" poster="assets/img/poster-sim2real.jpg" playsinline
+      <video controls preload="metadata" poster="assets/img/poster-infantry.jpg" playsinline
              width="360" height="640">
-        <source src="assets/video/sim2real-lgdog.mp4" type="video/mp4">
+        <source src="assets/video/infantry.mp4" type="video/mp4">
         你的浏览器不支持 video 标签。
       </video>
-      <figcaption>自研四足 LgDog1 · HIMLoco 盲跑策略实机部署（实拍 · 1 倍速）</figcaption>
+      <figcaption>RM 步兵 · 舵轮底盘实机调试（实拍 · 1 倍速）</figcaption>
     </figure>
   </div>
 </header>
@@ -51,30 +51,58 @@
 <section class="block">
   <div class="container">
     <div class="block-head">
-      <h2>精选项目</h2>
-      <a class="more" href="projects.html">全部项目 →</a>
+      <h2>项目索引</h2>
+      <a class="more" href="projects.html">全部视频 →</a>
     </div>
-    <div class="grid">
-      <div class="card">
-        <h3><a href="projects.html#sim2real">HIMLoco 盲跑 Sim2Real 部署</a></h3>
-        <p>把 HIMLoco（ICLR 2024）移植到自研 12-DoF 四足 LgDog1：PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → STM32 实机，全流程可复现。</p>
-        <div class="tags"><span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span><span class="tag">MuJoCo</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="projects.html#terrain">复杂地形策略仿真评测</a></h3>
-        <p>梅花桩 / 单木桥 / 限高笼地形上量化策略通过率，自研离屏渲染与 HUD 评测工具，1 倍速出片。</p>
-        <div class="tags"><span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="projects.html#mgdp">MGDP 深度感知策略</a></h3>
-        <p>mjlab + MuJoCo-Warp 并行训练，32×24 深度观测 → 冻结 CNN 编码，Teacher-Student 蒸馏的感知型运动策略。</p>
-        <div class="tags"><span class="tag sim">仿真</span><span class="tag">蒸馏</span><span class="tag">Warp</span></div>
-      </div>
-      <div class="card">
-        <h3><a href="projects.html#firmware">战队控制固件（开源）</a></h3>
-        <p>漓光 RoboCon 与天枢 RoboMaster 两套 STM32 控制系统：分层架构、485/CAN 链路、一行配置切板。</p>
-        <div class="tags"><span class="tag real">实机</span><span class="tag">STM32H723</span><span class="tag">C</span><span class="tag">CAN/485</span></div>
-      </div>
+    <div class="index-list">
+      <a class="index-row" href="projects.html#sim2real">
+        <span class="num">01</span>
+        <span class="body">
+          <span class="t">HIMLoco 盲跑策略 · Sim-to-Real 实机部署</span>
+          <span class="d">PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → STM32 实机，全流程可复现</span>
+        </span>
+        <span class="tags"><span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span></span>
+      </a>
+      <a class="index-row" href="projects.html#terrain">
+        <span class="num">02</span>
+        <span class="body">
+          <span class="t">复杂地形策略评测：梅花桩 / 单木桥 / 限高笼</span>
+          <span class="d">自研离屏渲染 + HUD 出片工具，量化策略通过率，1 倍速</span>
+        </span>
+        <span class="tags"><span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具</span></span>
+      </a>
+      <a class="index-row" href="projects.html#stairs">
+        <span class="num">03</span>
+        <span class="body">
+          <span class="t">盲跑楼梯评测：每级 10 / 15 / 20 cm</span>
+          <span class="d">纯本体感知，三条车道 10/10 级登顶，附完整实测数据</span>
+        </span>
+        <span class="tags"><span class="tag sim">仿真</span><span class="tag">sim2sim</span><span class="tag">量化评测</span></span>
+      </a>
+      <a class="index-row" href="projects.html#mgdp">
+        <span class="num">04</span>
+        <span class="body">
+          <span class="t">MGDP 深度感知运动策略</span>
+          <span class="d">mjlab + MuJoCo-Warp 并行训练，Teacher-Student 蒸馏感知策略</span>
+        </span>
+        <span class="tags"><span class="tag sim">仿真</span><span class="tag">蒸馏</span><span class="tag">Warp</span></span>
+      </a>
+      <a class="index-row" href="projects.html#infantry">
+        <span class="num">05</span>
+        <span class="body">
+          <span class="t">RoboMaster 步兵 · 舵轮底盘控制系统</span>
+          <span class="d">STM32H723 双 MCU 架构，robot_def.h 一行配置切板（本页视频）</span>
+        </span>
+        <span class="tags"><span class="tag real">实机</span><span class="tag">STM32H723</span><span class="tag">RTOS</span></span>
+      </a>
+      <a class="index-row" href="projects.html#arm">
+        <span class="num">06</span>
+        <span class="body">
+          <span class="t">六自由度机械臂控制系统</span>
+          <span class="d">D-H 运动学建模 + 力矩前馈 + 关节空间插值规避奇异点</span>
+        </span>
+        <span class="tags"><span class="tag real">实机</span><span class="tag">D-H 建模</span><span class="tag">力矩前馈</span></span>
+      </a>
     </div>
   </div>
 </section>

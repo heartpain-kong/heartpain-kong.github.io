@@ -198,6 +198,25 @@ footer.site a:hover { color: var(--accent); }
 .back { display: inline-block; color: var(--muted); font-size: 14px; text-decoration: none; margin-top: 40px; }
 .back:hover { color: var(--accent); }
 
+/* ---------- 项目索引 ---------- */
+.index-list { display: flex; flex-direction: column; gap: 10px; }
+.index-row {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 15px 20px;
+  text-decoration: none; transition: border-color 0.15s ease;
+}
+.index-row:hover { border-color: var(--accent); }
+.index-row .num { color: var(--accent); font-weight: 700; font-size: 14px; min-width: 30px; }
+.index-row .body { flex: 1; min-width: 0; }
+.index-row .t { color: var(--text); font-size: 16px; font-weight: 600; }
+.index-row .d { color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.index-row .tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; max-width: 240px; }
+@media (max-width: 720px) {
+  .index-row { flex-wrap: wrap; }
+  .index-row .tags { justify-content: flex-start; max-width: none; }
+}
+
 @media (max-width: 860px) {
   .hero-grid, .proj-cols, .about-cols { grid-template-columns: 1fr; }
   .hero { padding: 44px 0 36px; }
