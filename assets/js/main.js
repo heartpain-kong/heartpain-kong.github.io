@@ -50,7 +50,6 @@
       tags: [TAG.RL, TAG.SIM2REAL, TAG.PPO, TAG.TORCHSCRIPT, TAG.DEPLOYMENT],
       links: [
         { href: `${GH}/HIMLoco_LGDog-`, label: 'HIMLoco_LGDog-', icon: 'fab fa-github' },
-        { href: `${GH}/LGRobotSystem`, label: 'LGRobotSystem', icon: 'fab fa-github' },
         { href: 'projects.html#sim2real', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },
