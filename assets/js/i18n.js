@@ -11,8 +11,9 @@
     const scripts = document.getElementsByTagName('script');
     for (const script of scripts) {
       const src = script.getAttribute('src');
-      if (src && src.includes('assets/js/i18n.js')) {
-        return src.replace('assets/js/i18n.js', '');
+      if (src && src.includes('i18n.js')) {
+        // 兼容带缓存参数的地址（如 assets/js/i18n.js?v=3）
+        return src.split('i18n.js')[0];
       }
     }
     return '';
