@@ -131,6 +131,14 @@ section.block { padding: 44px 0; border-top: 1px solid var(--border); }
 .proj-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
 .proj-cols .col video { max-width: none; }
 
+/* 合并项目内的二级小节标题 */
+.proj h4.sub-head {
+  margin: 30px 0 6px; padding-top: 22px;
+  border-top: 1px dashed var(--border);
+  font-size: 16px; font-weight: 600; color: var(--text);
+}
+.proj h4.sub-head + .line { margin-bottom: 14px; }
+
 /* ---------- 博客 ---------- */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list li {

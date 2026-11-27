@@ -13,7 +13,6 @@
     <a class="logo" href="index.html">heart<b>pain</b></a>
     <a class="item" href="index.html">首页</a>
     <a class="item active" href="projects.html">项目</a>
-    <a class="item" href="blog/index.html">博客</a>
     <span class="spacer"></span>
     <a class="gh" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
@@ -25,7 +24,7 @@
     所有视频均为 <b style="color:var(--text)">1 倍速原速播放</b>，标注「实机」的为实机拍摄、「仿真」的为仿真评测。
   </p>
 
-  <!-- 1. Sim2Real  -->
+  <!-- 1. HIMLoco：实机部署 + 楼梯评测（同一仓库） -->
   <div class="proj" id="sim2real">
     <h3>HIMLoco 盲跑策略 · Sim-to-Real 实机部署</h3>
     <div class="line">算法负责人 · 自研四足 LgDog1（12-DoF，达妙 DM 电机 + STM32H723） · 实拍 · 1 倍速</div>
@@ -49,14 +48,10 @@
           <span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span>
           <span class="tag">TorchScript</span><span class="tag">MuJoCo sim2sim</span><span class="tag">STM32H723</span>
         </div>
-        <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog" target="_blank" rel="noopener">→ HIMLoco_LGDog（训练/导出/sim2sim/部署全流程）</a><br>
       </div>
     </div>
-  </div>
 
-  <!-- 2. 楼梯  -->
-  <div class="proj" id="stairs">
-    <h3>盲跑楼梯评测 · 每级 10 / 15 / 20 cm</h3>
+    <h4 class="sub-head" id="stairs">盲跑楼梯评测 · 每级 10 / 15 / 20 cm</h4>
     <div class="line">MuJoCo sim2sim · 纯本体感知 · 指令 1.0 m/s · 1 倍速</div>
     <div class="proj-cols">
       <div class="col">
@@ -76,19 +71,18 @@
           无任何视觉输入（观测 45 维 × 6 帧历史）。20 cm 在 1.0 m/s 下无法登顶，把指令降到 0.9 m/s 后通过——
           调参日志与复现命令见仓库 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tuning_log.json</code>。
         </p>
-        <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog" target="_blank" rel="noopener">→ 数据与复现命令见仓库 README</a>
       </div>
     </div>
     <div class="tags" style="margin-top:12px;">
       <span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具链</span><span class="tag">MuJoCo</span>
     </div>
-    <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库（复杂地形评测所属项目）</a>
+    <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog" target="_blank" rel="noopener">→ HIMLoco_LGDog（训练 / 导出 / sim2sim / 部署 / 楼梯评测全流程）</a>
   </div>
 
-  <!-- 3. 复杂地形仿真  -->
+  <!-- 2. MGDP 训练工程 + 复杂地形评测（同一仓库） -->
   <div class="proj" id="terrain">
-    <h3>复杂地形策略评测 · 梅花桩 / 单木桥 / 限高笼</h3>
-    <div class="line">仿真评测 · MuJoCo 离屏渲染 + 自研 HUD 出片工具 · 1 倍速</div>
+    <h3>MGDP 深度感知运动策略 · 复杂地形评测</h3>
+    <div class="line">mjlab + MuJoCo-Warp GPU 并行训练 · Teacher-Student 蒸馏 · 仿真评测 · 1 倍速</div>
     <video controls preload="metadata" poster="assets/img/poster-terrain.jpg" playsinline>
       <source src="assets/video/terrain-sim.mp4" type="video/mp4">
     </video>
@@ -97,28 +91,21 @@
       画面 HUD 为实时数据：指令速度 / 实际平面速度 / 路线进度，右侧小窗为机载前视相机视角。
       出片由 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tools/render_stairs.py</code> 同款工具链完成。
     </p>
-    <div class="tags">
-      <span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具链</span><span class="tag">MuJoCo</span>
-    </div>
-  </div>
 
-  <!-- 4. MGDP  -->
-  <div class="proj" id="mgdp">
-    <h3>MGDP 深度感知运动策略（训练工程）</h3>
-    <div class="line">mjlab + MuJoCo-Warp GPU 并行训练 · Teacher-Student 蒸馏</div>
-    <p class="desc" style="margin-top:0;">
-      基于 mjlab 的 LgDog1 强化学习工程：9 课目 / 6144 环境 / 8000 轮训练；
-      深度感知策略采用 32×24 深度图 → 冻结 CNN 编码，Teacher-Student 框架蒸馏，
+    <h4 class="sub-head" id="mgdp">训练工程 · 9 课目 / 6144 环境 / 8000 轮</h4>
+    <p class="desc">
+      基于 mjlab 的 LgDog1 强化学习工程：深度感知策略采用 32×24 深度图 → 冻结 CNN 编码，
+      Teacher-Student 框架蒸馏；上述复杂地形评测与 HUD 出片工具链即来自该训练工程。
       与官方 MGDP 的差异、训练配置与一键安装脚本均在仓库内文档化。
     </p>
     <div class="tags">
       <span class="tag sim">仿真</span><span class="tag">mjlab</span><span class="tag">MuJoCo-Warp</span>
       <span class="tag">Teacher-Student</span><span class="tag">深度估计</span>
     </div>
-    <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库</a>
+    <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库（训练配置 / 与官方 MGDP 的差异 / 一键安装）</a>
   </div>
 
-  <!-- 5. RM 步兵  -->
+  <!-- 3. RM 步兵  -->
   <div class="proj" id="infantry">
     <h3>RoboMaster 步兵 · 舵轮底盘控制系统</h3>
     <div class="line">天枢战队 · 电控负责人 · STM32H723 双 MCU 架构 · 实拍 · 1 倍速</div>
@@ -142,10 +129,10 @@
     </div>
   </div>
 
-  <!-- 6. 机械臂  -->
+  <!-- 4. 机械臂  -->
   <div class="proj" id="arm">
     <h3>六自由度机械臂控制系统</h3>
-    <div class="line">RoboCon「武林探秘」竞技赛 · 国家级三等奖 · 实拍 · 1 倍速</div>
+    <div class="line">RoboCon「武林探秘」竞技赛 · 电控与算法负责人 · 实拍 · 1 倍速</div>
     <video controls preload="metadata" poster="assets/img/poster-arm.jpg" playsinline>
       <source src="assets/video/arm6dof.mp4" type="video/mp4">
     </video>
@@ -154,9 +141,15 @@
       针对纯 PD 刚度不足引入位置-速度闭环 PID 叠加力矩前馈；
       在关节空间做角度插值以规避笛卡尔空间连续规划的奇异点。
     </p>
+    <p class="desc" style="margin-top:10px;">
+      固件侧 1 kHz 硬实时：Pieper 球腕解耦解析逆解（8 组解 + 限位 + 就近选解），腕部奇异沿用上一帧；
+      仿真端 600 组随机可达位姿闭环验证，非奇异样本位置误差 5.7×10⁻¹³ mm。
+    </p>
     <div class="tags">
-      <span class="tag real">实机</span><span class="tag">D-H 建模</span><span class="tag">力矩前馈</span><span class="tag">奇异点规避</span>
+      <span class="tag real">实机</span><span class="tag">D-H 建模</span><span class="tag">Pieper 解析逆解</span>
+      <span class="tag">力矩前馈</span><span class="tag">奇异点规避</span>
     </div>
+    <a class="repo" href="https://github.com/heartpain-kong/R2_ARM" target="_blank" rel="noopener">→ R2_ARM（D-H 建模 / 解析逆解 / MATLAB 验证 / 1 kHz 固件）</a>
   </div>
 
   <a class="back" href="index.html">← 返回首页</a>

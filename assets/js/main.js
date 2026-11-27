@@ -78,6 +78,7 @@
       descKey: 'projects.item4.desc',
       tags: [TAG.DH, TAG.FEEDFORWARD, TAG.SINGULARITY, TAG.MECANUM],
       links: [
+        { href: `${GH}/R2_ARM`, label: 'R2_ARM', icon: 'fab fa-github' },
         { href: 'projects.html#arm', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },

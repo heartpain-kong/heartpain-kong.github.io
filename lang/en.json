@@ -37,7 +37,7 @@
     },
     "item4": {
       "title": "6-DoF Manipulator + Mecanum Chassis",
-      "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. National 3rd Prize."
+      "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. Runs a Pieper closed-form IK (8 solutions, nearest-solution selection) in a 1 kHz hard-real-time loop, with 600-pose closed-loop verification in simulation."
     }
   },
   "timeline": {
@@ -60,7 +60,7 @@
     "event3": {
       "date": "2026.03 – 2026.06",
       "title": "Mecanum Chassis + 6-DoF Manipulator",
-      "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
+      "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition."
     },
     "event4": {
       "date": "2025.8",
