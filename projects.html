@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>项目 · 秦弘杰</title>
+  <title>项目 · heartpain</title>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
     所有视频均为 <b style="color:var(--text)">1 倍速原速播放</b>，标注「实机」的为实机拍摄、「仿真」的为仿真评测。
   </p>
 
-  <!-- 1. Sim2Real -->
+  <!-- 1. Sim2Real  -->
   <div class="proj" id="sim2real">
     <h3>HIMLoco 盲跑策略 · Sim-to-Real 实机部署</h3>
     <div class="line">算法负责人 · 自研四足 LgDog1（12-DoF，达妙 DM 电机 + STM32H723） · 实拍 · 1 倍速</div>
@@ -50,29 +50,11 @@
           <span class="tag">TorchScript</span><span class="tag">MuJoCo sim2sim</span><span class="tag">STM32H723</span>
         </div>
         <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog" target="_blank" rel="noopener">→ HIMLoco_LGDog（训练/导出/sim2sim/部署全流程）</a><br>
-        <a class="repo" href="https://github.com/heartpain-kong/LGRobotSystem" target="_blank" rel="noopener">→ LGRobotSystem（战队控制固件）</a>
       </div>
     </div>
   </div>
 
-  <!-- 2. 复杂地形仿真 -->
-  <div class="proj" id="terrain">
-    <h3>复杂地形策略评测 · 梅花桩 / 单木桥 / 限高笼</h3>
-    <div class="line">仿真评测 · MuJoCo 离屏渲染 + 自研 HUD 出片工具 · 1 倍速</div>
-    <video controls preload="metadata" poster="assets/img/poster-terrain.jpg" playsinline>
-      <source src="assets/video/terrain-sim.mp4" type="video/mp4">
-    </video>
-    <p class="desc">
-      面向 RoboCon 障碍赛地形，量化同一策略在梅花桩、单木桥、限高笼三类地形上的通过率与实际速度。
-      画面 HUD 为实时数据：指令速度 / 实际平面速度 / 路线进度，右侧小窗为机载前视相机视角。
-      出片由 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tools/render_stairs.py</code> 同款工具链完成。
-    </p>
-    <div class="tags">
-      <span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具链</span><span class="tag">MuJoCo</span>
-    </div>
-  </div>
-
-  <!-- 3. 楼梯 -->
+  <!-- 2. 楼梯  -->
   <div class="proj" id="stairs">
     <h3>盲跑楼梯评测 · 每级 10 / 15 / 20 cm</h3>
     <div class="line">MuJoCo sim2sim · 纯本体感知 · 指令 1.0 m/s · 1 倍速</div>
@@ -103,7 +85,24 @@
     <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库（复杂地形评测所属项目）</a>
   </div>
 
-  <!-- 4. MGDP -->
+  <!-- 3. 复杂地形仿真  -->
+  <div class="proj" id="terrain">
+    <h3>复杂地形策略评测 · 梅花桩 / 单木桥 / 限高笼</h3>
+    <div class="line">仿真评测 · MuJoCo 离屏渲染 + 自研 HUD 出片工具 · 1 倍速</div>
+    <video controls preload="metadata" poster="assets/img/poster-terrain.jpg" playsinline>
+      <source src="assets/video/terrain-sim.mp4" type="video/mp4">
+    </video>
+    <p class="desc">
+      面向 RoboCon 障碍赛地形，量化同一策略在梅花桩、单木桥、限高笼三类地形上的通过率与实际速度。
+      画面 HUD 为实时数据：指令速度 / 实际平面速度 / 路线进度，右侧小窗为机载前视相机视角。
+      出片由 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tools/render_stairs.py</code> 同款工具链完成。
+    </p>
+    <div class="tags">
+      <span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具链</span><span class="tag">MuJoCo</span>
+    </div>
+  </div>
+
+  <!-- 4. MGDP  -->
   <div class="proj" id="mgdp">
     <h3>MGDP 深度感知运动策略（训练工程）</h3>
     <div class="line">mjlab + MuJoCo-Warp GPU 并行训练 · Teacher-Student 蒸馏</div>
@@ -119,7 +118,7 @@
     <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库</a>
   </div>
 
-  <!-- 5. RM 步兵 -->
+  <!-- 5. RM 步兵  -->
   <div class="proj" id="infantry">
     <h3>RoboMaster 步兵 · 舵轮底盘控制系统</h3>
     <div class="line">天枢战队 · 电控负责人 · STM32H723 双 MCU 架构 · 实拍 · 1 倍速</div>
@@ -143,7 +142,7 @@
     </div>
   </div>
 
-  <!-- 6. 机械臂 -->
+  <!-- 6. 机械臂  -->
   <div class="proj" id="arm">
     <h3>六自由度机械臂控制系统</h3>
     <div class="line">RoboCon「武林探秘」竞技赛 · 国家级三等奖 · 实拍 · 1 倍速</div>
