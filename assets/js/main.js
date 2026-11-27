@@ -49,18 +49,9 @@
       descKey: 'projects.item1.desc',
       tags: [TAG.RL, TAG.SIM2REAL, TAG.PPO, TAG.TORCHSCRIPT, TAG.DEPLOYMENT],
       links: [
-        { href: `${GH}/HIMLoco_LGDog-`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
+        { href: `${GH}/HIMLoco_LGDog-`, label: 'HIMLoco_LGDog-', icon: 'fab fa-github' },
         { href: `${GH}/LGRobotSystem`, label: 'LGRobotSystem', icon: 'fab fa-github' },
         { href: 'projects.html#sim2real', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
-      ],
-    },
-    {
-      img: 'assets/img/poster-terrain.jpg',
-      titleKey: 'projects.item2.title',
-      descKey: 'projects.item2.desc',
-      tags: [TAG.RL, TAG.MUJOCO, TAG.EVALUATION, TAG.CURRICULUM],
-      links: [
-        { href: 'projects.html#terrain', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },
     {
@@ -69,8 +60,18 @@
       descKey: 'projects.item3.desc',
       tags: [TAG.SIM2SIM, TAG.EVALUATION, TAG.LEGGED_ROBOT],
       links: [
-        { href: `${GH}/HIMLoco_LGDog-`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
+        { href: `${GH}/HIMLoco_LGDog-`, label: 'HIMLoco_LGDog-', icon: 'fab fa-github' },
         { href: 'projects.html#stairs', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
+      ],
+    },
+    {
+      img: 'assets/img/poster-terrain.jpg',
+      titleKey: 'projects.item2.title',
+      descKey: 'projects.item2.desc',
+      tags: [TAG.RL, TAG.MUJOCO, TAG.EVALUATION, TAG.CURRICULUM],
+      links: [
+        { href: `${GH}/mjlab_MGDP`, label: 'mjlab_MGDP', icon: 'fab fa-github' },
+        { href: 'projects.html#terrain', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },
     {
@@ -78,7 +79,7 @@
       descKey: 'projects.item4.desc',
       tags: [TAG.MJLAB, TAG.WARP, TAG.TEACHER_STUDENT, TAG.PERCEPTION],
       links: [
-        { href: `${GH}/mjlab_MGDP`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
+        { href: `${GH}/mjlab_MGDP`, label: 'mjlab_MGDP', icon: 'fab fa-github' },
         { href: 'projects.html#mgdp', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
       ],
     },

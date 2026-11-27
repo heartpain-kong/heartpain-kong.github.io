@@ -39,7 +39,7 @@
     },
     "item4": {
       "title": "MGDP 深度感知运动策略",
-      "desc": "基于 mjlab + MuJoCo-Warp 的 GPU 并行训练工程：9 课目 / 6144 环境 / 8000 轮，深度感知策略采用 32×24 深度图 → 冻结 CNN 编码，Teacher-Student 框架蒸馏，训练配置与一键安装脚本均文档化。"
+      "desc": "基于 mjlab + MuJoCo-Warp 的 GPU 并行训练工程：9 课目 / 6144 环境 / 8000 轮，深度感知策略采用 32×24 深度图 → 冻结 CNN 编码，Teacher-Student 框架蒸馏，训练配置与一键安装脚本均文档化。梅花桩 / 单木桥 / 限高笼复杂地形评测即来自该项目。"
     },
     "item5": {
       "title": "ROBOCON 仿生足式机器人（传统运动控制）",

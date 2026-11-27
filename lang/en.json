@@ -39,7 +39,7 @@
     },
     "item4": {
       "title": "MGDP Depth-Perception Locomotion Policy",
-      "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs. Depth policy uses 32×24 depth → frozen CNN encoder with Teacher-Student distillation; configs and one-click setup scripts documented."
+      "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs. Depth policy uses 32×24 depth → frozen CNN encoder with Teacher-Student distillation; configs and one-click setup scripts documented. The poles/beams/crawl-bar terrain evaluation above comes from this project."
     },
     "item5": {
       "title": "ROBOCON Biped-Style Quadruped (Classical Control)",
