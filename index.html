@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>秦弘杰 · 四足机器人强化学习运控 / Sim2Real</title>
+  <meta name="description" content="秦弘杰的个人主页：四足机器人强化学习运动控制、Sim-to-Real 部署、RoboCon 机器人竞赛。">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">秦弘<b>杰</b></a>
+    <a class="item active" href="index.html">首页</a>
+    <a class="item" href="projects.html">项目</a>
+    <a class="item" href="blog/index.html">博客</a>
+    <a class="item" href="about.html">关于</a>
+    <span class="spacer"></span>
+    <a class="gh" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-grid">
+    <div>
+      <h1>把强化学习策略<br>从 <span class="hl">Isaac Gym</span> 训练到 <span class="hl">实机四足</span> 上</h1>
+      <p class="sub">四足机器人强化学习运控 / Sim-to-Real · 传统控制 · 嵌入式固件</p>
+      <p class="meta">
+        <b>桂林航天工业学院</b> · 电子信息工程本科（2024–2028）<br>
+        校 ROBOCON / RoboMaster <b>漓光战队副队长</b> · 算法负责人<br>
+        国家级 / 省级奖项 17 项
+      </p>
+      <div class="btn-row">
+        <a class="btn primary" href="projects.html">看项目视频</a>
+        <a class="btn" href="blog/index.html">读部署笔记</a>
+        <a class="btn" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <figure class="hero-video" style="margin:0;">
+      <video controls preload="metadata" poster="assets/img/poster-sim2real.jpg" playsinline
+             width="360" height="640">
+        <source src="assets/video/sim2real-lgdog.mp4" type="video/mp4">
+        你的浏览器不支持 video 标签。
+      </video>
+      <figcaption>自研四足 LgDog1 · HIMLoco 盲跑策略实机部署（实拍 · 1 倍速）</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <h2>精选项目</h2>
+      <a class="more" href="projects.html">全部项目 →</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3><a href="projects.html#sim2real">HIMLoco 盲跑 Sim2Real 部署</a></h3>
+        <p>把 HIMLoco（ICLR 2024）移植到自研 12-DoF 四足 LgDog1：PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → STM32 实机，全流程可复现。</p>
+        <div class="tags"><span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span><span class="tag">MuJoCo</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="projects.html#terrain">复杂地形策略仿真评测</a></h3>
+        <p>梅花桩 / 单木桥 / 限高笼地形上量化策略通过率，自研离屏渲染与 HUD 评测工具，1 倍速出片。</p>
+        <div class="tags"><span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="projects.html#mgdp">MGDP 深度感知策略</a></h3>
+        <p>mjlab + MuJoCo-Warp 并行训练，32×24 深度观测 → 冻结 CNN 编码，Teacher-Student 蒸馏的感知型运动策略。</p>
+        <div class="tags"><span class="tag sim">仿真</span><span class="tag">蒸馏</span><span class="tag">Warp</span></div>
+      </div>
+      <div class="card">
+        <h3><a href="projects.html#firmware">战队控制固件（开源）</a></h3>
+        <p>漓光 RoboCon 与天枢 RoboMaster 两套 STM32 控制系统：分层架构、485/CAN 链路、一行配置切板。</p>
+        <div class="tags"><span class="tag real">实机</span><span class="tag">STM32H723</span><span class="tag">C</span><span class="tag">CAN/485</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="container">
+    <div class="block-head">
+      <h2>最近文章</h2>
+      <a class="more" href="blog/index.html">全部文章 →</a>
+    </div>
+    <ul class="post-list">
+      <li>
+        <a href="blog/himloco-sim2real-notes.html">从 HIMLoco 到 LgDog1：一次四足 Sim2Real 的工程笔记</a>
+        <span class="date">2026-11-28</span>
+        <p class="excerpt">策略契约、51 轮调参记录、以及两个必须知道的坑：直行漂移和 sim2sim ≠ Isaac。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    © 2026 秦弘杰 · <a href="https://github.com/heartpain-kong" target="_blank" rel="noopener">github.com/heartpain-kong</a>
+    · <a href="mailto:heartpain0816@163.com">heartpain0816@163.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

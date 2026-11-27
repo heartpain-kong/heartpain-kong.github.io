@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>从 HIMLoco 到 LgDog1：一次四足 Sim2Real 的工程笔记 · 秦弘杰</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="../index.html">秦弘<b>杰</b></a>
+    <a class="item" href="../index.html">首页</a>
+    <a class="item" href="../projects.html">项目</a>
+    <a class="item active" href="index.html">博客</a>
+    <a class="item" href="../about.html">关于</a>
+    <span class="spacer"></span>
+    <a class="gh" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:40px;">
+  <article class="post">
+    <h1>从 HIMLoco 到 LgDog1：一次四足 Sim2Real 的工程笔记</h1>
+    <p class="post-meta">2026-11-28 · 约 6 分钟 · 对应仓库 <a href="https://github.com/heartpain-kong/HIMLoco_LGDog-" target="_blank" rel="noopener">HIMLoco_LGDog-</a></p>
+
+    <p>
+      上游 <a href="https://github.com/OpenRobotLab/HIMLoco" target="_blank" rel="noopener">HIMLoco</a>
+      （ICLR 2024，Hybrid Internal Model）是面向宇树 A1/Go1 的盲跑运动控制框架。
+      这篇笔记记录我把它移植到自研四足 <b>LgDog1</b>（12 自由度）的过程：
+      训练 → 导出 TorchScript → MuJoCo sim2sim → 实机部署，全流程可复现。
+    </p>
+
+    <figure style="margin:26px 0;">
+      <video controls preload="metadata" poster="../assets/img/poster-sim2real.jpg" playsinline style="width:100%;max-width:380px;display:block;margin:0 auto;border-radius:12px;border:1px solid var(--border);background:#000;">
+        <source src="../assets/video/sim2real-lgdog.mp4" type="video/mp4">
+      </video>
+      <figcaption style="text-align:center;color:var(--muted);font-size:13px;margin-top:10px;">实机盲走：平地 / 斜坡 / 门槛通过（实拍 · 1 倍速）</figcaption>
+    </figure>
+
+    <h2>整体链路</h2>
+    <ul>
+      <li><b>训练</b>：<code>legged_gym</code> + <code>rsl_rl</code>（HIMLoco fork），Isaac Gym Preview 4；地形为程序化 trimesh，含斜坡 / 起伏 / 上下楼 / 随机障碍 / 等高台障碍带 6 类子地形 + 越障课程。</li>
+      <li><b>导出</b>：TorchScript 策略（973 KB，含观测归一化统计）。</li>
+      <li><b>sim2sim</b>：MuJoCo 里跑同一份策略，带键盘/手柄、策略 IO 录制、与训练快照的保真度对齐。</li>
+      <li><b>实机</b>：策略运行器 + HostLink 后端 + 安全层，跑在机载计算单元上，经 USB-CAN 与达妙关节电机通信。</li>
+      <li><b>评测出片</b>：<code>tools/render_stairs.py</code> 离屏渲染 + HUD，<code>tools/eval_stairs.py</code> 只跑不渲染、量化爬升。</li>
+    </ul>
+
+    <h2>策略契约：必须与训练一致，否则 OOD 必挂</h2>
+    <table class="tbl">
+      <tr><th>项</th><th>值</th></tr>
+      <tr><td>观测</td><td>45 维 × 6 帧历史 = 270 维（指令 3 + 角速度 3 + 重力向量 3 + 关节角 12 + 关节角速度 12 + 上一动作 12）</td></tr>
+      <tr><td>动作</td><td>12 维关节位置增量，<code>action_scale = 0.25</code></td></tr>
+      <tr><td>控制频率</td><td>物理 200 Hz，<code>decimation = 4</code> → <b>50 Hz</b></td></tr>
+      <tr><td>PD</td><td><code>kp = 40</code>、<code>kd = 1.2</code></td></tr>
+      <tr><td>指令范围</td><td><code>lin_vel_x/y ∈ [−1.0, 1.0] m/s</code>（训练上限就是 1.0）</td></tr>
+    </table>
+
+    <h2>同一份策略，三条楼梯车道的实测</h2>
+    <p>MuJoCo sim2sim，每条车道 10 级，全部登顶：</p>
+    <table class="tbl">
+      <tr><th>每级高度</th><th>顶部平台</th><th>指令速度</th><th>结果</th><th>用时</th></tr>
+      <tr><td>10 cm</td><td>1.0 m</td><td>1.0 m/s</td><td>10/10 级，站稳</td><td>8.0 s</td></tr>
+      <tr><td><b>15 cm</b></td><td>1.5 m</td><td>1.0 m/s</td><td>10/10 级，站稳</td><td>8.6 s</td></tr>
+      <tr><td><b>20 cm</b></td><td>2.0 m</td><td>0.9 m/s</td><td>10/10 级，站稳</td><td>15.2 s</td></tr>
+    </table>
+    <p>
+      20 cm 到 1.0 m/s 就上不去了——实测把横向指令从 0 扫到 0.12，最好也只到第 5~6 级，降到 0.9 m/s 才行。
+      训练上限就是 1.0 m/s，这个结果也符合直觉：台阶越高，可用的裕度越小。
+    </p>
+
+    <h2>两个必须知道的坑</h2>
+
+    <h3>坑一：直行漂移</h3>
+    <p>
+      这份策略开环直行会画弧——训练时偏航是由环境的朝向控制器闭合的，部署端没有这一层就会漂。
+      跑楼梯这种长距离直线任务时，可以在横向指令上补一点（10 cm 道 −0.04、15 cm 道 0、20 cm 道 +0.06 m/s），
+      相当于打杆微调；不补的话 20 cm 那条会在第 8 级漂出 1.6 m 宽的车道。
+    </p>
+
+    <h3>坑二：sim2sim ≠ Isaac</h3>
+    <p>
+      MuJoCo 没有关节速度上限、没有去穿模速度限制，摩擦默认 0.6。
+      所以台阶测试必须 <code>--friction 1.0 --clamp-vel</code> 对齐训练条件，
+      否则看到的是仿真伪影——历史上 10 cm 台阶被弹到 1.8 m 高就是这么来的。
+    </p>
+
+    <h2>调参是怎么记录的</h2>
+    <p>
+      51 轮迭代（V1 → V51），每一轮的配置快照、改动理由、预期判据、实测结果都落在
+      <code>tuning_log.json</code>——我认为这是整个仓库最有信息量的文件。
+      奖励函数的每一处改动都能对应到「为什么改、预期看到什么、实际看到了什么」，
+      避免调参变成玄学。工作流写在 <code>AGENT.md</code>。
+    </p>
+
+    <h2>写在最后</h2>
+    <p>
+      仓库里不含训练 checkpoint、TensorBoard 事件和部署用的虚拟环境——它们只在训练机上，要复现请自己训或联系我。
+      上游代码遵循 CC BY-NC-SA 4.0，本仓库沿用同一许可。
+      下一步是感知型策略（高程图 / 深度图作为观测）的实机部署，工程在
+      <a href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">mjlab_MGDP</a>，欢迎关注。
+    </p>
+
+    <a class="back" href="index.html">← 返回博客列表</a>
+  </article>
+</main>
+
+<footer class="site">
+  <div class="container">
+    © 2026 秦弘杰 · <a href="https://github.com/heartpain-kong" target="_blank" rel="noopener">github.com/heartpain-kong</a>
+    · <a href="mailto:heartpain0816@163.com">heartpain0816@163.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

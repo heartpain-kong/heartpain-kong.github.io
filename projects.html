@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>项目 · 秦弘杰</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">秦弘<b>杰</b></a>
+    <a class="item" href="index.html">首页</a>
+    <a class="item active" href="projects.html">项目</a>
+    <a class="item" href="blog/index.html">博客</a>
+    <a class="item" href="about.html">关于</a>
+    <span class="spacer"></span>
+    <a class="gh" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</nav>
+
+<main class="container" style="padding-top:40px;">
+  <h1 style="margin:0 0 6px;font-size:28px;">项目</h1>
+  <p style="color:var(--muted);margin:0 0 34px;font-size:15px;">
+    所有视频均为 <b style="color:var(--text)">1 倍速原速播放</b>，标注「实机」的为实机拍摄、「仿真」的为仿真评测。
+  </p>
+
+  <!-- 1. Sim2Real -->
+  <div class="proj" id="sim2real">
+    <h3>HIMLoco 盲跑策略 · Sim-to-Real 实机部署</h3>
+    <div class="line">算法负责人 · 自研四足 LgDog1（12-DoF，达妙 DM 电机 + STM32H723） · 实拍 · 1 倍速</div>
+    <div class="proj-cols">
+      <div class="col">
+        <video controls preload="metadata" poster="assets/img/poster-sim2real.jpg" playsinline class="portrait">
+          <source src="assets/video/sim2real-lgdog.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="col">
+        <p class="desc">
+          把 HIMLoco（ICLR 2024，Hybrid Internal Model）从宇树 A1/Go1 移植到自研四足 LgDog1：
+          Isaac Gym 中用 PPO 训练盲跑策略（观测为指令 / IMU / 关节本体感知，无视觉），
+          导出 TorchScript 后先在 MuJoCo 做 sim2sim 验证，再经 USB-CAN 链路部署到实机。
+        </p>
+        <p class="desc" style="margin-top:10px;">
+          视频为实机盲走：平地全向移动、斜坡与门槛通过。策略 50 Hz 推理（物理 200 Hz × decimation 4），
+          PD 参数 kp=40 / kd=1.2 与训练一致。
+        </p>
+        <div class="tags">
+          <span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span>
+          <span class="tag">TorchScript</span><span class="tag">MuJoCo sim2sim</span><span class="tag">STM32H723</span>
+        </div>
+        <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog-" target="_blank" rel="noopener">→ HIMLoco_LGDog-（训练/导出/sim2sim/部署全流程）</a><br>
+        <a class="repo" href="https://github.com/heartpain-kong/LGRobotSystem" target="_blank" rel="noopener">→ LGRobotSystem（战队控制固件）</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 复杂地形仿真 -->
+  <div class="proj" id="terrain">
+    <h3>复杂地形策略评测 · 梅花桩 / 单木桥 / 限高笼</h3>
+    <div class="line">仿真评测 · MuJoCo 离屏渲染 + 自研 HUD 出片工具 · 1 倍速</div>
+    <video controls preload="metadata" poster="assets/img/poster-terrain.jpg" playsinline>
+      <source src="assets/video/terrain-sim.mp4" type="video/mp4">
+    </video>
+    <p class="desc">
+      面向 RoboCon 障碍赛地形，量化同一策略在梅花桩、单木桥、限高笼三类地形上的通过率与实际速度。
+      画面 HUD 为实时数据：指令速度 / 实际平面速度 / 路线进度，右侧小窗为机载前视相机视角。
+      出片由 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tools/render_stairs.py</code> 同款工具链完成。
+    </p>
+    <div class="tags">
+      <span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具链</span><span class="tag">MuJoCo</span>
+    </div>
+  </div>
+
+  <!-- 3. 楼梯 -->
+  <div class="proj" id="stairs">
+    <h3>盲跑楼梯评测 · 每级 10 / 15 / 20 cm</h3>
+    <div class="line">MuJoCo sim2sim · 纯本体感知 · 指令 1.0 m/s · 1 倍速</div>
+    <div class="proj-cols">
+      <div class="col">
+        <video controls preload="metadata" poster="assets/img/poster-stairs.jpg" playsinline>
+          <source src="assets/video/stairs-sim.mp4" type="video/mp4">
+        </video>
+        <p class="desc" style="margin-top:10px;">每级 10 cm 车道：10/10 级登顶，用时 8.0 s。</p>
+      </div>
+      <div class="col">
+        <table class="tbl">
+          <tr><th>每级高度</th><th>指令速度</th><th>结果</th><th>用时</th></tr>
+          <tr><td>10 cm</td><td>1.0 m/s</td><td>10/10 级，站稳</td><td>8.0 s</td></tr>
+          <tr><td><b>15 cm</b></td><td>1.0 m/s</td><td>10/10 级，站稳</td><td>8.6 s</td></tr>
+          <tr><td><b>20 cm</b></td><td>0.9 m/s</td><td>10/10 级，站稳</td><td>15.2 s</td></tr>
+        </table>
+        <p class="desc">
+          无任何视觉输入（观测 45 维 × 6 帧历史）。20 cm 在 1.0 m/s 下无法登顶，把指令降到 0.9 m/s 后通过——
+          调参日志与复现命令见仓库 <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">tuning_log.json</code>。
+        </p>
+        <a class="repo" href="https://github.com/heartpain-kong/HIMLoco_LGDog-" target="_blank" rel="noopener">→ 数据与复现命令见仓库 README</a>
+      </div>
+    </div>
+    <div class="tags" style="margin-top:12px;">
+      <span class="tag sim">仿真</span><span class="tag">sim2sim</span><span class="tag">盲跑</span><span class="tag">量化评测</span>
+    </div>
+  </div>
+
+  <!-- 4. MGDP -->
+  <div class="proj" id="mgdp">
+    <h3>MGDP 深度感知运动策略（训练工程）</h3>
+    <div class="line">mjlab + MuJoCo-Warp GPU 并行训练 · Teacher-Student 蒸馏</div>
+    <p class="desc" style="margin-top:0;">
+      基于 mjlab 的 LgDog1 强化学习工程：9 课目 / 6144 环境 / 8000 轮训练；
+      深度感知策略采用 32×24 深度图 → 冻结 CNN 编码，Teacher-Student 框架蒸馏，
+      与官方 MGDP 的差异、训练配置与一键安装脚本均在仓库内文档化。
+    </p>
+    <div class="tags">
+      <span class="tag sim">仿真</span><span class="tag">mjlab</span><span class="tag">MuJoCo-Warp</span>
+      <span class="tag">Teacher-Student</span><span class="tag">深度估计</span>
+    </div>
+    <a class="repo" href="https://github.com/heartpain-kong/mjlab_MGDP" target="_blank" rel="noopener">→ mjlab_MGDP 仓库</a>
+  </div>
+
+  <!-- 5. RM 步兵 -->
+  <div class="proj" id="infantry">
+    <h3>RoboMaster 步兵 · 舵轮底盘控制系统</h3>
+    <div class="line">天枢战队 · 电控负责人 · STM32H723 双 MCU 架构 · 实拍 · 1 倍速</div>
+    <div class="proj-cols">
+      <div class="col">
+        <video controls preload="metadata" poster="assets/img/poster-infantry.jpg" playsinline class="portrait">
+          <source src="assets/video/infantry.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="col">
+        <p class="desc">
+          RM 步兵实机调试：舵轮底盘双 MCU（下位机 + 上板）控制架构，
+          <code style="background:var(--panel-2);padding:1px 6px;border-radius:6px;">robot_def.h</code>
+          一行配置即可切换板卡；配套上位机调参工具。
+        </p>
+        <div class="tags">
+          <span class="tag real">实机</span><span class="tag">STM32H723</span><span class="tag">舵轮底盘</span><span class="tag">RTOS</span>
+        </div>
+        <a class="repo" href="https://github.com/heartpain-kong/TSRobotSystem" target="_blank" rel="noopener">→ TSRobotSystem 仓库</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 机械臂 -->
+  <div class="proj" id="arm">
+    <h3>六自由度机械臂控制系统</h3>
+    <div class="line">RoboCon「武林探秘」竞技赛 · 国家级三等奖 · 实拍 · 1 倍速</div>
+    <video controls preload="metadata" poster="assets/img/poster-arm.jpg" playsinline>
+      <source src="assets/video/arm6dof.mp4" type="video/mp4">
+    </video>
+    <p class="desc">
+      MATLAB + D-H 参数完成 6-DoF 运动学解析推导与静力学前馈力矩计算；
+      针对纯 PD 刚度不足引入位置-速度闭环 PID 叠加力矩前馈；
+      在关节空间做角度插值以规避笛卡尔空间连续规划的奇异点。
+    </p>
+    <div class="tags">
+      <span class="tag real">实机</span><span class="tag">D-H 建模</span><span class="tag">力矩前馈</span><span class="tag">奇异点规避</span>
+    </div>
+  </div>
+
+  <a class="back" href="index.html">← 返回首页</a>
+</main>
+
+<footer class="site">
+  <div class="container">
+    © 2026 秦弘杰 · <a href="https://github.com/heartpain-kong" target="_blank" rel="noopener">github.com/heartpain-kong</a>
+    · <a href="mailto:heartpain0816@163.com">heartpain0816@163.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
