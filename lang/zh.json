@@ -8,7 +8,7 @@
   },
   "intro": {
     "title": "你好，我是 heartpain",
-    "desc": "四足机器人强化学习运控 / Sim-to-Real。桂林航天工业学院 · 电子信息工程本科，校 ROBOCON / RoboMaster 漓光战队副队长，带队获国家级、省级奖项 17 项。热衷把 PPO 策略从 Isaac Gym 一路训练到 STM32 实机上。",
+    "desc": "四足机器人强化学习运控 / Sim-to-Real。桂林航天工业学院 · 电子信息工程本科，ROBOCON 漓光战队副队长 / RoboMaster 创始人之一，带队获国家级、省级奖项 17 项。热衷于钻研运动控制、强化学习及机器人感知技术。",
     "avatarAlt": "heartpain 的头像"
   },
   "projects": {

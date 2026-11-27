@@ -8,7 +8,7 @@
   },
   "intro": {
     "title": "Hi, I'm heartpain",
-    "desc": "Reinforcement-learning locomotion & Sim-to-Real for quadrupeds. EE undergrad at Guilin University of Aerospace Technology, vice-captain of the LiGuang ROBOCON / RoboMaster team — 17 national & provincial awards. I like taking PPO policies all the way from Isaac Gym to real robots on STM32.",
+    "desc": "Reinforcement-learning locomotion & Sim-to-Real for quadrupeds. EE undergrad at Guilin University of Aerospace Technology, vice-captain of the LiGuang ROBOCON team and a co-founder of its RoboMaster team — 17 national & provincial awards. Passionate about motion control, reinforcement learning, and robot perception.",
     "avatarAlt": "heartpain's avatar"
   },
   "projects": {
