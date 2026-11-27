@@ -1,0 +1,112 @@
+{
+  "nav": {
+    "projects": "Projects",
+    "documents": "Docs",
+    "videos": "Videos",
+    "timeline": "Timeline",
+    "skills": "Stack"
+  },
+  "intro": {
+    "title": "Hi, I'm heartpain",
+    "desc": "Reinforcement-learning locomotion & Sim-to-Real for quadrupeds. EE undergrad at Guilin University of Aerospace Technology, vice-captain of the LiGuang ROBOCON / RoboMaster team — 17 national & provincial awards. I like taking PPO policies all the way from Isaac Gym to real robots on STM32.",
+    "avatarAlt": "heartpain's avatar"
+  },
+  "projects": {
+    "title": "Projects",
+    "imgAlt": "Project cover",
+    "links": {
+      "code": "Code",
+      "detail": "Details",
+      "read": "Read",
+      "website": "Website",
+      "blog": "Blog"
+    },
+    "item0": {
+      "title": "RoboMaster Infantry · Swerve-Drive Chassis Control",
+      "desc": "Real-robot debugging of our RM infantry: dual-MCU (STM32H723) architecture with one-line board switching via robot_def.h, plus a companion PC tuning tool. Video is unedited real-robot footage at 1x speed."
+    },
+    "item1": {
+      "title": "HIMLoco Blind Locomotion · Sim-to-Real Deployment",
+      "desc": "Ported HIMLoco (ICLR 2024, Hybrid Internal Model) onto our self-built 12-DoF quadruped LgDog1: PPO training in Isaac Gym → TorchScript export → MuJoCo sim2sim → real deployment over USB-CAN. Fully reproducible pipeline."
+    },
+    "item2": {
+      "title": "Complex Terrain Evaluation: Poles / Beams / Crawl Bars",
+      "desc": "For RoboCon obstacle courses: a self-built MuJoCo offscreen-render + HUD pipeline that quantifies policy success rate and actual speed across terrain types, rendered at 1x speed."
+    },
+    "item3": {
+      "title": "Blind Stair Climbing Evaluation: 10 / 15 / 20 cm",
+      "desc": "Proprioception-only (45-dim obs × 6 frames). All three lanes cleared 10/10 steps in MuJoCo sim2sim: 10cm@1.0m/s in 8.0s, 15cm@1.0m/s in 8.6s, 20cm@0.9m/s in 15.2s. 51 tuning iterations and reproduction commands are open-sourced."
+    },
+    "item4": {
+      "title": "MGDP Depth-Perception Locomotion Policy",
+      "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs. Depth policy uses 32×24 depth → frozen CNN encoder with Teacher-Student distillation; configs and one-click setup scripts documented."
+    },
+    "item5": {
+      "title": "ROBOCON Biped-Style Quadruped (Classical Control)",
+      "desc": "Led kinematics and gait control across two generations of serial quadrupeds (8-DoF → 12-DoF): VMC + feedforward + IMU attitude feedback with cubic Bezier swing trajectories to damp touchdown impact. National 2nd Prize (24th) and 3rd Prize (25th) in the obstacle race."
+    },
+    "item6": {
+      "title": "6-DoF Manipulator + Mecanum Chassis",
+      "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. National 3rd Prize."
+    }
+  },
+  "documents": {
+    "title": "Writing & Knowledge Base",
+    "item0": {
+      "title": "From HIMLoco to LgDog1: Sim2Real Engineering Notes",
+      "desc": "The full pipeline: Isaac Gym PPO training → TorchScript export → MuJoCo sim2sim → real deployment. What a policy contract looks like, how 51 tuning iterations are logged, and two pitfalls: open-loop drift and sim2sim ≠ Isaac."
+    },
+    "item1": {
+      "title": "LocoWiki · Legged Locomotion Study Guide (co-built)",
+      "desc": "A knowledge base for quadruped locomotion: competition breakdowns, paper index, and a full path from basics to practice. Online reading site available."
+    },
+    "item2": {
+      "title": "Blog: pitfalls I actually hit",
+      "desc": "Notes on quadrupeds, RL, and embedded development. More posts on the way."
+    }
+  },
+  "timeline": {
+    "title": "Timeline",
+    "event0": {
+      "date": "2026.08 – present",
+      "title": "ROBOCON Quadruped · RL Locomotion",
+      "desc": "Algorithm lead: PPO locomotion with HIMLoco / mjlab, and a full Sim-to-Real chain — training → export → sim2sim → STM32 real robot."
+    },
+    "event1": {
+      "date": "2026.03 – 2026.06",
+      "title": "Mecanum Chassis + 6-DoF Manipulator",
+      "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
+    },
+    "event2": {
+      "date": "2026",
+      "title": "25th ROBOCON Obstacle Race · National 3rd Prize ×3",
+      "desc": "Competed on the 12-DoF omnidirectional quadruped; provincial-level approval for a college innovation project the same year."
+    },
+    "event3": {
+      "date": "2025",
+      "title": "24th ROBOCON Obstacle Race · National 2nd Prize ×2",
+      "desc": "Iterated the VMC + feedforward + IMU feedback control scheme across two quadruped generations (8-DoF → 12-DoF) with real-robot validation."
+    },
+    "event4": {
+      "date": "2024.09",
+      "title": "Started at GUAT · Joined Team LiGuang",
+      "desc": "EE undergraduate; started from classical motion control (kinematics, position loops) and moved toward reinforcement learning."
+    }
+  },
+  "skills": {
+    "title": "Tech Stack",
+    "embedded": "Embedded",
+    "robotics": "Robotics & RL",
+    "perception": "Modeling & Simulation",
+    "software": "Software"
+  },
+  "contact": {
+    "email": "Email",
+    "github": "GitHub",
+    "videos": "Videos",
+    "blog": "Blog"
+  },
+  "footer": {
+    "copyright": "© 2026 heartpain · Quadruped RL / Sim2Real / Embedded"
+  }
+}

@@ -1,134 +1,92 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>秦弘杰 · 四足机器人强化学习运控 / Sim2Real</title>
-  <meta name="description" content="秦弘杰的个人主页：四足机器人强化学习运动控制、Sim-to-Real 部署、RoboCon 机器人竞赛。">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <meta name="description" content="heartpain 的个人主页：四足机器人强化学习运控、Sim-to-Real 部署、RoboCon / RoboMaster 机器人竞赛与开源项目。">
+  <link rel="icon" href="assets/images/avatar.jpg" type="image/jpeg">
+  <title>heartpain</title>
+
+  <script>
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+  </script>
+
+  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+  <nav>
+    <div class="container nav-container">
+      <a href="#" class="logo" aria-label="heartpain">
+        <span class="logo-terminal" aria-hidden="true"><span class="terminal-user">heartpain</span><span class="terminal-path">:~</span><span class="terminal-symbol">$</span><span class="terminal-cursor"></span></span>
+      </a>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="logo" href="index.html">秦弘<b>杰</b></a>
-    <a class="item active" href="index.html">首页</a>
-    <a class="item" href="projects.html">项目</a>
-    <a class="item" href="blog/index.html">博客</a>
-    <a class="item" href="about.html">关于</a>
-    <span class="spacer"></span>
-    <a class="gh" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub ↗</a>
-  </div>
-</nav>
+      <div class="nav-actions">
+        <div class="nav-links">
+          <a href="#projects" data-i18n="nav.projects">项目</a>
+          <a href="#documents" data-i18n="nav.documents">文章</a>
+          <a href="projects.html" data-i18n="nav.videos">视频</a>
+          <a href="#timeline" data-i18n="nav.timeline">经历</a>
+          <a href="#skills" data-i18n="nav.skills">技术栈</a>
+        </div>
 
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <h1>把强化学习策略<br>从 <span class="hl">Isaac Gym</span> 训练到 <span class="hl">实机四足</span> 上</h1>
-      <p class="sub">四足机器人强化学习运控 / Sim-to-Real · 传统控制 · 嵌入式固件</p>
-      <p class="meta">
-        <b>桂林航天工业学院</b> · 电子信息工程本科（2024–2028）<br>
-        校 ROBOCON / RoboMaster <b>漓光战队副队长</b> · 算法负责人<br>
-        国家级 / 省级奖项 17 项
-      </p>
-      <div class="btn-row">
-        <a class="btn primary" href="projects.html">看项目视频</a>
-        <a class="btn" href="blog/index.html">读部署笔记</a>
-        <a class="btn" href="https://github.com/heartpain-kong" target="_blank" rel="noopener">GitHub</a>
+        <div class="nav-controls">
+          <button class="control-btn lang-toggle" aria-label="Toggle Language">English</button>
+          <button class="control-btn theme-toggle" aria-label="Toggle Theme">
+            <i class="fas fa-sun sun-icon"></i>
+            <i class="fas fa-moon moon-icon"></i>
+          </button>
+        </div>
       </div>
     </div>
-    <figure class="hero-video" style="margin:0;">
-      <video controls preload="metadata" poster="assets/img/poster-infantry.jpg" playsinline
-             width="360" height="640">
-        <source src="assets/video/infantry.mp4" type="video/mp4">
-        你的浏览器不支持 video 标签。
-      </video>
-      <figcaption>RM 步兵 · 舵轮底盘实机调试（实拍 · 1 倍速）</figcaption>
-    </figure>
-  </div>
-</header>
+  </nav>
 
-<section class="block">
-  <div class="container">
-    <div class="block-head">
-      <h2>项目索引</h2>
-      <a class="more" href="projects.html">全部视频 →</a>
+  <section id="intro" class="intro">
+    <div class="bg-decoration"></div>
+    <div class="container flex-center column">
+      <div class="avatar-container">
+        <img src="assets/images/avatar.jpg" alt="heartpain" class="avatar" data-i18n="intro.avatarAlt">
+        <div class="avatar-glow"></div>
+      </div>
+      <h1 class="gradient-text" data-i18n="intro.title">你好，我是 heartpain</h1>
+      <p class="subtitle" data-i18n="intro.desc">...</p>
+      <div class="intro-contact-links" aria-label="Social Links"></div>
     </div>
-    <div class="index-list">
-      <a class="index-row" href="projects.html#sim2real">
-        <span class="num">01</span>
-        <span class="body">
-          <span class="t">HIMLoco 盲跑策略 · Sim-to-Real 实机部署</span>
-          <span class="d">PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → STM32 实机，全流程可复现</span>
-        </span>
-        <span class="tags"><span class="tag real">实机</span><span class="tag">PPO</span><span class="tag">Isaac Gym</span></span>
-      </a>
-      <a class="index-row" href="projects.html#terrain">
-        <span class="num">02</span>
-        <span class="body">
-          <span class="t">复杂地形策略评测：梅花桩 / 单木桥 / 限高笼</span>
-          <span class="d">自研离屏渲染 + HUD 出片工具，量化策略通过率，1 倍速</span>
-        </span>
-        <span class="tags"><span class="tag sim">仿真</span><span class="tag">课程学习</span><span class="tag">评测工具</span></span>
-      </a>
-      <a class="index-row" href="projects.html#stairs">
-        <span class="num">03</span>
-        <span class="body">
-          <span class="t">盲跑楼梯评测：每级 10 / 15 / 20 cm</span>
-          <span class="d">纯本体感知，三条车道 10/10 级登顶，附完整实测数据</span>
-        </span>
-        <span class="tags"><span class="tag sim">仿真</span><span class="tag">sim2sim</span><span class="tag">量化评测</span></span>
-      </a>
-      <a class="index-row" href="projects.html#mgdp">
-        <span class="num">04</span>
-        <span class="body">
-          <span class="t">MGDP 深度感知运动策略</span>
-          <span class="d">mjlab + MuJoCo-Warp 并行训练，Teacher-Student 蒸馏感知策略</span>
-        </span>
-        <span class="tags"><span class="tag sim">仿真</span><span class="tag">蒸馏</span><span class="tag">Warp</span></span>
-      </a>
-      <a class="index-row" href="projects.html#infantry">
-        <span class="num">05</span>
-        <span class="body">
-          <span class="t">RoboMaster 步兵 · 舵轮底盘控制系统</span>
-          <span class="d">STM32H723 双 MCU 架构，robot_def.h 一行配置切板（本页视频）</span>
-        </span>
-        <span class="tags"><span class="tag real">实机</span><span class="tag">STM32H723</span><span class="tag">RTOS</span></span>
-      </a>
-      <a class="index-row" href="projects.html#arm">
-        <span class="num">06</span>
-        <span class="body">
-          <span class="t">六自由度机械臂控制系统</span>
-          <span class="d">D-H 运动学建模 + 力矩前馈 + 关节空间插值规避奇异点</span>
-        </span>
-        <span class="tags"><span class="tag real">实机</span><span class="tag">D-H 建模</span><span class="tag">力矩前馈</span></span>
-      </a>
+  </section>
+
+  <section id="projects" class="section-padding">
+    <div class="container">
+      <h2 data-i18n="projects.title">个人项目</h2>
+      <div class="projects-grid"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="block">
-  <div class="container">
-    <div class="block-head">
-      <h2>最近文章</h2>
-      <a class="more" href="blog/index.html">全部文章 →</a>
+  <section id="documents" class="section-padding">
+    <div class="container">
+      <h2 data-i18n="documents.title">文章与知识库</h2>
+      <div class="documents-grid"></div>
     </div>
-    <ul class="post-list">
-      <li>
-        <a href="blog/himloco-sim2real-notes.html">从 HIMLoco 到 LgDog1：一次四足 Sim2Real 的工程笔记</a>
-        <span class="date">2026-11-28</span>
-        <p class="excerpt">策略契约、51 轮调参记录、以及两个必须知道的坑：直行漂移和 sim2sim ≠ Isaac。</p>
-      </li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<footer class="site">
-  <div class="container">
-    © 2026 秦弘杰 · <a href="https://github.com/heartpain-kong" target="_blank" rel="noopener">github.com/heartpain-kong</a>
-    · <a href="mailto:heartpain0816@163.com">heartpain0816@163.com</a>
-  </div>
-</footer>
+  <section id="timeline" class="section-padding">
+    <div class="container">
+      <h2 data-i18n="timeline.title">经历时间轴</h2>
+      <div class="timeline-container"></div>
+    </div>
+  </section>
 
+  <section id="skills" class="section-padding">
+    <div class="container">
+      <h2 data-i18n="skills.title">技术栈</h2>
+      <div class="skills-wrapper"></div>
+    </div>
+  </section>
+
+  <footer data-i18n="footer.copyright">© 2026 heartpain · 四足运控 / Sim2Real / 嵌入式</footer>
+
+  <!-- 站点结构基于 lain-ego0 的开源单页模板（github.com/lain-ego0/lain-ego0.github.io），内容为本人原创 -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
