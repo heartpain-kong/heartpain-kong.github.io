@@ -31,10 +31,6 @@
       "title": "MGDP Depth-Perception Locomotion Policy",
       "desc": "GPU-parallel training with mjlab + MuJoCo-Warp: 9 terrains / 6144 envs / 8000 epochs, 32×24 depth → frozen CNN encoder with Teacher-Student distillation. The poles/beams/crawl-bar terrain evaluation and HUD rendering pipeline come from this project, all at 1x speed."
     },
-    "item3": {
-      "title": "ROBOCON Biped-Style Quadruped (Classical Control)",
-      "desc": "Led kinematics and gait control across two generations of serial quadrupeds (8-DoF → 12-DoF): VMC + feedforward + IMU attitude feedback with cubic Bezier swing trajectories to damp touchdown impact. National 2nd Prize (24th) and 3rd Prize (25th) in the obstacle race."
-    },
     "item4": {
       "title": "6-DoF Manipulator + Mecanum Chassis",
       "desc": "For the 'Wulin Tanmi' competition: MATLAB D-H kinematics with static-feedforward torques, PID plus torque feedforward for disturbance rejection, and joint-space interpolation to avoid Cartesian singularities. Runs a Pieper closed-form IK (8 solutions, nearest-solution selection) in a 1 kHz hard-real-time loop, with 600-pose closed-loop verification in simulation."

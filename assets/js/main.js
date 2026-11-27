@@ -65,13 +65,6 @@
       ],
     },
     {
-      titleKey: 'projects.item3.title',
-      descKey: 'projects.item3.desc',
-      links: [
-        { href: `${GH}/LGRobotSystem`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
-      ],
-    },
-    {
       img: 'assets/img/poster-arm.jpg',
       imageFit: 'cover',
       titleKey: 'projects.item4.title',
