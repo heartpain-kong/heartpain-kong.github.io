@@ -16,6 +16,7 @@
     "links": {
       "code": "Code",
       "detail": "Details",
+      "video": "Video",
       "website": "Website"
     },
     "item0": {
@@ -60,14 +61,14 @@
       "desc": "Algorithm lead: PPO locomotion with HIMLoco / mjlab, and a full Sim-to-Real chain — training → export → sim2sim → STM32 real robot."
     },
     "event2": {
-      "date": "2026.03 – 2026.06",
-      "title": "Mecanum Chassis + 6-DoF Manipulator",
-      "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
-    },
-    "event3": {
       "date": "2026.7",
       "title": "25th ROBOCON",
       "desc": "Competed with the 12-DoF serial quadruped iterated on a VMC + feedforward + IMU attitude-feedback scheme; provincial approval for a college innovation project the same year."
+    },
+    "event3": {
+      "date": "2026.03 – 2026.06",
+      "title": "Mecanum Chassis + 6-DoF Manipulator",
+      "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
     },
     "event4": {
       "date": "2025.8",

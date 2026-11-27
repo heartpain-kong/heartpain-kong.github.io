@@ -33,14 +33,13 @@
 
   const PROJECTS = [
     {
-      video: 'assets/video/infantry.mp4',
-      poster: 'assets/img/poster-infantry.jpg',
+      img: 'assets/img/poster-infantry.jpg',
       titleKey: 'projects.item0.title',
       descKey: 'projects.item0.desc',
       tags: [TAG.ROBOMASTER, TAG.EMBEDDED, TAG.STM32, TAG.MOTION_CONTROL, TAG.RTOS],
       links: [
         { href: `${GH}/TSRobotSystem`, labelKey: 'projects.links.code', icon: 'fab fa-github' },
-        { href: 'projects.html#infantry', labelKey: 'projects.links.detail', icon: 'fas fa-play' },
+        { href: 'projects.html#infantry', labelKey: 'projects.links.video', icon: 'fas fa-play' },
       ],
     },
     {
