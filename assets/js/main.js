@@ -108,6 +108,7 @@
     'timeline.event3',
     'timeline.event4',
     'timeline.event5',
+    'timeline.event6',
   ];
 
   const TECH_STACK = [

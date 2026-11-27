@@ -7,7 +7,7 @@
   },
   "intro": {
     "title": "Hi, I'm heartpain",
-    "desc": "Reinforcement-learning locomotion & Sim-to-Real for quadrupeds. EE undergrad at Guilin University of Aerospace Technology, vice-captain of the LiGuang ROBOCON team and a co-founder of its RoboMaster team — 17 national & provincial awards. Passionate about motion control, reinforcement learning, and robot perception.",
+    "desc": "Third-year undergraduate<br>Skilled in MCU and Linux application development<br>Passionate about motion control, reinforcement learning, and robot perception",
     "avatarAlt": "heartpain's avatar"
   },
   "projects": {
@@ -65,19 +65,24 @@
       "desc": "Dynamics modeling, low-level control and system integration for the 'Wulin Tanmi' competition — National 3rd Prize in the 25th ROBOCON challenge."
     },
     "event3": {
-      "date": "2026",
-      "title": "25th ROBOCON Obstacle Race · National 3rd Prize",
-      "desc": "Competed on the 12-DoF omnidirectional quadruped; provincial-level approval for a college innovation project the same year."
+      "date": "2026.7",
+      "title": "25th ROBOCON",
+      "desc": "Competed with the 12-DoF serial quadruped iterated on a VMC + feedforward + IMU attitude-feedback scheme; provincial approval for a college innovation project the same year."
     },
     "event4": {
-      "date": "2025",
-      "title": "24th ROBOCON Obstacle Race · National 2nd Prize",
-      "desc": "Iterated the VMC + feedforward + IMU feedback control scheme across two quadruped generations (8-DoF → 12-DoF) with real-robot validation."
+      "date": "2025.8",
+      "title": "24th ROBOCON",
+      "desc": "Led motion-control debugging of the 8-DoF serial quadruped."
     },
     "event5": {
+      "date": "2025.03",
+      "title": "Joined the Robotics Lab of GUAT",
+      "desc": "Started from embedded software, then classical motion control (kinematics, position loops), moving toward reinforcement learning."
+    },
+    "event6": {
       "date": "2024.09",
-      "title": "Started at GUAT · Joined Team LiGuang",
-      "desc": "EE undergraduate; started from classical motion control (kinematics, position loops) and moved toward reinforcement learning."
+      "title": "Started at GUAT · Joined the ACM Algorithm Base",
+      "desc": "EE undergraduate."
     }
   },
   "skills": {
