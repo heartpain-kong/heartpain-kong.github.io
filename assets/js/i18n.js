@@ -12,8 +12,9 @@
     for (const script of scripts) {
       const src = script.getAttribute('src');
       if (src && src.includes('i18n.js')) {
-        // 兼容带缓存参数的地址（如 assets/js/i18n.js?v=3）
-        return src.split('i18n.js')[0];
+        // 兼容带缓存参数的地址（如 assets/js/i18n.js?v=3）：
+        // 先截断 i18n.js 及其后的参数，再去掉脚本目录，得到页面根路径
+        return src.split('i18n.js')[0].replace(/assets\/js\/$/, '');
       }
     }
     return '';
