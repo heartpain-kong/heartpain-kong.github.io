@@ -1117,3 +1117,134 @@ html::after {
   font-size: 0.92rem;
   line-height: 1.7;
 }
+
+/* =========================================
+   16. 青春活力层：彩色极光带
+   ========================================= */
+
+:root {
+  --violet: #8b5cf6;
+  --cyan: #22d3ee;
+  --pink: #f472b6;
+  --aurora-opacity: 0.18;
+}
+
+[data-theme="dark"] {
+  --aurora-opacity: 0.32;
+}
+
+html::before {
+  content: '';
+  position: fixed;
+  inset: -28%;
+  z-index: -3;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    #4c1d95,
+    #0e7490,
+    #22d3ee,
+    #7c3aed,
+    #db2777,
+    #4c1d95
+  );
+  filter: blur(110px) saturate(1.15);
+  opacity: var(--aurora-opacity);
+  animation: aurora-spin 90s linear infinite;
+  will-change: transform;
+}
+
+@keyframes aurora-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+body::before {
+  animation: aurora-drift 36s ease-in-out infinite alternate;
+}
+
+/* 导航栏底部一条流动的彩线 */
+nav {
+  position: sticky;
+}
+nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  opacity: 0.6;
+}
+
+/* 头像光环：彩色锥形渐变 */
+.avatar-glow {
+  background: conic-gradient(from 0deg, var(--violet), var(--cyan), var(--pink), var(--violet));
+  filter: blur(28px);
+  opacity: 0.55;
+  animation: aurora-spin 18s linear infinite;
+}
+
+.avatar-container:hover .avatar-glow { opacity: 0.8; }
+
+/* 章节标题下划线：紫→青 */
+h2::after {
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+}
+
+/* 首屏标题：白→淡紫→青 */
+:root {
+  --gradient-title: linear-gradient(120deg, #111827 0%, #6d28d9 52%, #0891b2 100%);
+}
+
+[data-theme="dark"] {
+  --gradient-title: linear-gradient(120deg, #ffffff 0%, #c4b5fd 40%, #67e8f9 100%);
+}
+
+/* 卡片悬停：彩色描边 */
+.card:hover {
+  border-color: color-mix(in srgb, var(--violet) 55%, var(--primary));
+  box-shadow: var(--shadow-hover), 0 0 0 1px rgba(139, 92, 246, 0.25);
+}
+
+/* 标签与按钮的彩色点缀 */
+.project-tag {
+  border-color: color-mix(in srgb, var(--violet) 22%, var(--border-light));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before,
+  .avatar-glow {
+    animation: none;
+  }
+}
+
+[data-theme="light"] html::before {
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    #ddd6fe,
+    #a5f3fc,
+    #fbcfe8,
+    #bfdbfe,
+    #ddd6fe
+  );
+  filter: blur(110px) saturate(1.05);
+  opacity: 0.42;
+}
+
+[data-theme="light"] .avatar-glow {
+  opacity: 0.45;
+}
+
+/* 收一下力度：颜色只留在首屏，往下渐隐回深色 */
+html::before {
+  opacity: 0.26;
+  filter: blur(120px) saturate(0.95);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 36%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.62) 36%, transparent 72%);
+}
+
+[data-theme="light"] html::before {
+  opacity: 0.34;
+}

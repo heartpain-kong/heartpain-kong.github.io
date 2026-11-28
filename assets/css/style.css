@@ -488,3 +488,63 @@ html::after {
 [data-theme="light"] .tag.sim { color: #1d4ed8; background: rgba(96, 165, 250, 0.14); }
 
 .essay { max-width: 780px; }
+
+/* =========================================
+   青春活力层：彩色极光带
+   ========================================= */
+
+html::before {
+  content: '';
+  position: fixed;
+  inset: -28%;
+  z-index: -3;
+  pointer-events: none;
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    #0f766e,
+    #1d4ed8,
+    #22d3ee,
+    #7c3aed,
+    #db2777,
+    #0f766e
+  );
+  filter: blur(110px) saturate(1.12);
+  opacity: 0.26;
+  animation: aurora-spin 90s linear infinite;
+  will-change: transform;
+}
+
+@keyframes aurora-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+[data-theme="light"] html::before {
+  background: conic-gradient(
+    from 200deg at 50% 50%,
+    #ccfbf1,
+    #bfdbfe,
+    #a5f3fc,
+    #ddd6fe,
+    #fbcfe8,
+    #ccfbf1
+  );
+  filter: blur(110px) saturate(1.05);
+  opacity: 0.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html::before { animation: none; }
+}
+
+/* 长文/列表页：颜色只留在顶部，往下渐隐，保证正文可读 */
+html::before {
+  opacity: 0.2;
+  filter: blur(120px) saturate(0.95);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 30%, transparent 64%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.55) 30%, transparent 64%);
+}
+
+[data-theme="light"] html::before {
+  opacity: 0.3;
+}
