@@ -548,3 +548,14 @@ html::before {
 [data-theme="light"] html::before {
   opacity: 0.3;
 }
+
+/* 长文内的文件下载链接 */
+.essay-body .doc-line { margin-top: 10px; }
+
+.essay-body .doc-line a {
+  color: var(--accent);
+  font-size: 15.5px;
+  text-decoration: none;
+}
+
+.essay-body .doc-line a:hover { text-decoration: underline; }
