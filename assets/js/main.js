@@ -128,8 +128,9 @@
   ];
 
   const CONTACT_LINKS = [
-    { icon: 'fas fa-envelope', key: 'contact.email', link: 'mailto:heartpain0816@163.com' },
+    { icon: 'fas fa-envelope', key: 'contact.email', link: 'mailto:2015967035@qq.com' },
     { icon: 'fab fa-github', key: 'contact.github', link: GH },
+    { icon: 'fab fa-bilibili', key: 'contact.bilibili', link: 'https://space.bilibili.com/309254730/upload/video' },
     { icon: 'fas fa-video', key: 'contact.videos', link: 'projects.html' },
   ];
 
