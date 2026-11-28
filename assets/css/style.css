@@ -559,3 +559,54 @@ html::before {
 }
 
 .essay-body .doc-line a:hover { text-decoration: underline; }
+
+/* 长文内的表格 */
+.essay-body .table-wrap {
+  margin: 26px 0 30px;
+  overflow-x: auto;
+}
+
+.essay-body table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.essay-body th,
+.essay-body td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.essay-body th {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.essay-body td { color: var(--text); }
+
+.essay-body tbody tr:last-child td { border-bottom: none; }
+
+.essay-body th:first-child,
+.essay-body td:first-child {
+  white-space: nowrap;
+}
+
+.essay-body th:nth-child(1),
+.essay-body td:nth-child(1) { width: 15%; }
+
+.essay-body th:nth-child(2),
+.essay-body td:nth-child(2) { width: 31%; }
+
+/* 表格列宽（最终覆盖） */
+.essay-body th:nth-child(1),
+.essay-body td:nth-child(1) { width: 14%; }
+
+.essay-body th:nth-child(2),
+.essay-body td:nth-child(2) { width: 32%; }
