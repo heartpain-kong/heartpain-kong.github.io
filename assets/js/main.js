@@ -45,6 +45,7 @@
     },
     {
       img: 'assets/img/lgdog-cad.jpg',
+      imageFit: 'lineart',
       titleKey: 'projects.item1.title',
       descKey: 'projects.item1.desc',
       tags: [TAG.RL, TAG.SIM2REAL, TAG.PPO, TAG.TORCHSCRIPT, TAG.DEPLOYMENT],
@@ -224,7 +225,7 @@
       } else if (project.img) {
         thumbnailHtml = `
         <div class="project-thumbnail-wrapper">
-          <img src="${project.img}" alt="${t('projects.imgAlt')}" class="project-thumbnail${project.imageFit === 'cover' ? ' project-thumbnail--cover' : ''}">
+          <img src="${project.img}" alt="${t('projects.imgAlt')}" class="project-thumbnail${project.imageFit ? ` project-thumbnail--${project.imageFit}` : ''}">
         </div>
       `;
       }

@@ -131,7 +131,8 @@ section.block { padding: 44px 0; border-top: 1px solid var(--border); }
 .proj a.repo { color: var(--accent); font-size: 14px; text-decoration: none; display: inline-block; margin-top: 10px; }
 .proj a.repo:hover { text-decoration: underline; }
 .proj-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
-.proj-cols .col video { max-width: none; }
+.proj-cols .col video:not(.portrait) { max-width: none; }
+.proj-cols .col video.portrait { max-width: 320px; margin: 0 auto; }
 
 /* 合并项目内的二级小节标题 */
 .proj h4.sub-head {
