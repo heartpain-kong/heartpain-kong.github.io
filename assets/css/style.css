@@ -610,3 +610,40 @@ html::before {
 
 .essay-body th:nth-child(2),
 .essay-body td:nth-child(2) { width: 32%; }
+
+/* 章程落地页 */
+.doc-actions { margin: 4px 0 36px; }
+
+.doc-btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #04211d;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.doc-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+[data-theme="light"] .doc-btn { color: #ffffff; }
+
+.doc-toc { list-style: none; padding: 0; margin: 8px 0 0; }
+
+.doc-toc li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.doc-toc li span {
+  display: inline-block;
+  min-width: 66px;
+  color: var(--accent);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
