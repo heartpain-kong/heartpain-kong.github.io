@@ -22,11 +22,11 @@
       "website": "在线阅读"
     },
     "item0": {
-      "title": "RoboMaster 步兵 · 舵轮底盘控制系统",
+      "title": "RoboMaster 机器人控制系统",
       "desc": "天枢战队步兵实机调试：STM32H723 双 MCU（下位机 + 上板）控制架构，robot_def.h 一行配置即可切换板卡，配套上位机调参工具。视频为实机原速实拍。"
     },
     "item1": {
-      "title": "HIMLoco 盲跑策略 · Sim-to-Real 实机部署",
+      "title": "HIMLoco 盲跑策略",
       "desc": "把 HIMLoco（ICLR 2024，Hybrid Internal Model）移植到自研四足 LgDog1：Isaac Gym PPO 训练 → TorchScript 导出 → MuJoCo sim2sim → USB-CAN 实机部署，全流程可复现。MuJoCo 楼梯评测：纯本体感知（45 维观测 × 6 帧历史）下 10 / 15 / 20 cm 车道 10/10 级全部登顶（10cm@1.0m/s 用时 8.0s、15cm@1.0m/s 用时 8.6s、20cm@0.9m/s 用时 15.2s），51 轮调参记录开源。"
     },
     "item2": {

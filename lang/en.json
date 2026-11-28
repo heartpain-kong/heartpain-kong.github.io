@@ -22,11 +22,11 @@
       "website": "Website"
     },
     "item0": {
-      "title": "RoboMaster Infantry · Swerve-Drive Chassis Control",
+      "title": "RoboMaster Robot Control System",
       "desc": "Real-robot debugging of our RM infantry: dual-MCU (STM32H723) architecture with one-line board switching via robot_def.h, plus a companion PC tuning tool. Video is unedited real-robot footage at 1x speed."
     },
     "item1": {
-      "title": "HIMLoco Blind Locomotion · Sim-to-Real Deployment",
+      "title": "HIMLoco Blind Locomotion",
       "desc": "Ported HIMLoco (ICLR 2024, Hybrid Internal Model) onto our self-built quadruped LgDog1: PPO training in Isaac Gym → TorchScript export → MuJoCo sim2sim → real deployment over USB-CAN, fully reproducible. MuJoCo stair evaluation: proprioception-only (45-dim obs × 6 frames), all lanes 10/10 steps (10cm@1.0m/s in 8.0s, 15cm@1.0m/s in 8.6s, 20cm@0.9m/s in 15.2s); 51 tuning iterations open-sourced."
     },
     "item2": {
