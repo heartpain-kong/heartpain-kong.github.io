@@ -3,7 +3,8 @@
     "projects": "项目",
     "videos": "视频",
     "timeline": "经历",
-    "skills": "技术栈"
+    "skills": "技术栈",
+    "thoughts": "思考"
   },
   "intro": {
     "title": "你好，我是 heartpain",
@@ -80,6 +81,12 @@
     "robotics": "机器人与强化学习",
     "perception": "建模与仿真",
     "software": "软件与工具"
+  },
+  "notes": {
+    "title": "写作",
+    "kicker": "制度笔记 · 2026.11",
+    "item1": "我对实验室的思考",
+    "item1desc": "为什么把默契写成接口，以及制度管不到的地方。"
   },
   "contact": {
     "email": "邮箱",

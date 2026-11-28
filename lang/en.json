@@ -3,7 +3,8 @@
     "projects": "Projects",
     "videos": "Videos",
     "timeline": "Timeline",
-    "skills": "Stack"
+    "skills": "Stack",
+    "thoughts": "Notes"
   },
   "intro": {
     "title": "Hi, I'm heartpain",
@@ -80,6 +81,12 @@
     "robotics": "Robotics & RL",
     "perception": "Modeling & Simulation",
     "software": "Software"
+  },
+  "notes": {
+    "title": "Writing",
+    "kicker": "Notes · 2026.11",
+    "item1": "Thoughts on the robotics lab",
+    "item1desc": "Why we turned tacit agreements into interfaces — and what a charter can't cover."
   },
   "contact": {
     "email": "Email",
