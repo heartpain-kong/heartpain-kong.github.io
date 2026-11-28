@@ -1248,3 +1248,65 @@ html::before {
 [data-theme="light"] html::before {
   opacity: 0.34;
 }
+
+/* =========================================
+   17. 品牌字标（与子页统一）
+   ========================================= */
+
+:root { --brand: #0f8a7e; }
+
+[data-theme="dark"] { --brand: #2dd4bf; }
+
+.logo {
+  gap: 0;
+  font-size: 1.18rem;
+  letter-spacing: 0.2px;
+  color: var(--text-main);
+}
+
+.logo .logo-accent {
+  color: var(--brand);
+}
+
+/* 导航与子页统一：激活态用品牌青色 */
+.nav-links a::after {
+  background: var(--brand);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--brand);
+}
+
+/* 移动端导航：改用 flex，避免 grid 在窄屏溢出 */
+@media (max-width: 768px) {
+  .nav-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    height: auto;
+    min-height: 0;
+    padding: 10px 16px;
+  }
+
+  .nav-actions { display: contents; }
+
+  .logo {
+    flex: 0 0 auto;
+    font-size: 1.1rem;
+  }
+
+  .nav-controls {
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+
+  .nav-links {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: center;
+    gap: 16px;
+    padding: 2px 0 0;
+  }
+}
